@@ -1,41 +1,18 @@
-## Defining the wing shape 
 
-**Click on `Geometry` in the _Model Tree**
 
-![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/74bec090-cbf6-4894-83b7-e7b2e9b536ea)
+## Set weight, altitude, and speed
 
-> The _Property Panel_ shows the current geometry parameters of the default wing (which we need to change in the following). The bottom table contains three lines. These are the sections defining the current wing. Again, you can add or remove sections here. Select any line in the table to highlight the section in the 3D view in the _Canvas Panel_. 
+* **_Click on `Flight Condition` to set weight, altitude, and speed_**
 
-![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/86d683f9-96cc-4c50-a616-76786afd6998)
+In this example, let us analyze cruise flight aerodynamics. The aircraft weight shall be 27 468N (2800 kg), altitude 3000m (density altitude) and true airspeed (TAS) 80m/s.
 
-<sup>_The Property Panel shows the current geometry parameters of the default wing_</sup>
+When you have entered the values as shown below, the diagram shows the flight condition being in the light-grey area. This area marks all acceptable flight conditions, whereas the red and dark-grey areas raise warnings.
 
-> The columns contain the parameters of each section: Airfoil, span-wise position, chord length, twist angle , sweep angle , and dihedral .
-
-![aeolus-defining-wing-shape](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/2370fbf5-90a4-4038-a3be-4d694f106995)
-
-![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/f2237b4a-835a-4c05-9059-776b116672b4)
-
-<sup>_The wing which we want to model in this example consists of 4 sections and is swept forward_</sup>
-
-**Do the following:**
-
-* The sweep angle shall refer to the leading edge. Therefore, set the `reference chord` to `0%`.
-* Add a 4th section to the table by clicking on any `insert new` button.
-* All sections shall have the NLF(1)-0115 airfoil. Use the drop-down menu to change all airfoils from `NACA63612` to `NLF(1)-0115`.
-* Finally, apply the dimensions in the table columns as shown below:
-
-![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/cef08959-41ad-4a91-a71b-c31383c4fa25)
-
-We have now fully defined the wing shape. 
+![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/a2ba1f8d-1e71-4954-9a34-b0e8f5d3b0f2)
 
 > [!NOTE]
-> Due to symmetry only the right semi-span needs to be modelled.
+> During the entire modelling process, Aeolus ASP is continuously checking for warnings. The ![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/d5a12bf6-49bd-47cf-a571-0d728d7723e5) sign indicates that the current model has at least one warning. This is normal to occur when you are in the modelling process. However, when your model is finished you can use this feature to make sure that there are no warnings before launching the analysis. Warning signs in the _Model Tree_ show you where they occur, and the warning signs in the _Property Panel_ provide useful tooltips when scrolling over them. Also, more details on all warnings can be found by clicking on the `Check node` in the _Model Tree_.
 
-**Click on ![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/d3934edc-e87e-49e4-9c31-584f62c586a6) to toggle the display of the left wing.**
+The definition of the flight condition is complete. Note, that the angle of attack will be part of the solution. That is, Aeolus ASP will search for the angle of attack at which the entire aircraft configuration (here only 1 wing) provides the required lift.
 
-> The fit-view-button ![button-aeolusasp](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/3a024ce0-e5e4-47b8-a434-95eaffa86a90) fits the model in the 3D view. If you wish to inspect a certain region in more detail, you can click the ![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/8a0029cb-41fa-40f4-9c74-99f6e1421655) button in the tool bar and select the new center of rotation on the 3d model. Use the fit-view-button to reset the center of rotation. You can control the 3D view with the following mouse commands on the _Canvas Panel_:
-
-![mouse-commands-canvas-panel-aeolusasp](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/6b033ead-3898-48b3-bccc-28c72729220a)
-
-> More information on wing geometry definition can be found in the Reference Manual. **_(ADD LINK!)_**
+To keep this tutorial simple, we will skip modelling the stabilizers as well as the remaining nodes “_Computation_” and “_Check_”. Let’s jump to the analysis and the results first.
