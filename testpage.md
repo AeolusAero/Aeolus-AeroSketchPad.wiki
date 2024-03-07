@@ -1,15 +1,55 @@
-<br>
+<br> 
 
-## Flight Condition Panel
+# Model Tree (blade models)
 
-![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/017f3669-84ec-4ab6-a1f2-1731e7874016)
+Modeling propeller blades is very similar to modeling wings and is based on the same philosophy. However, some other properties must be specified, such as RPM, which are accessible through specific nodes in the Model Tree. 
+
+> Most of the nodes are the same as for the wing model described above. 
+
+The following subsections will only cover the blade-specific nodes.
+
+<details>
+
+<summary>Show Model Tree (blade models)</summary>
+
+<br>By default, Aeolus ASP starts in wing mode. Prop mode is enabled by either
+
+- Using `File` -> `New` -> `Propeller model`
+- Loading a propeller model from the quick start menu
+- Loading a propeller model
+
+![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/bdcbe7fe-bc2b-4053-8e84-986bfec20f4b)
+
+<br> 
+
+## Propeller Panel
+
+![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/3214288d-b19d-4b1d-aafa-003761f62920)
 
 |||
----:|---
-Weight | The weight of the entire model, including any load factor. The aerodynamic solver will search for the angle of attack for static (AOA) equilibrium, i.e. steady flight, also considering propellers (if any). The resulting AOA is presented with the results.
-Fluid | sets the fluid type.
-Altitude(only for Air)  | sets the density altitude, referring to the Standard Atmosphere.
-True Airspeed | sets the true airspeed of the aircraft.
-Temperature | sets the temperature of the fluid. In °C. (only for seawater and freshwater)
-Viscous drag coefficient | sets the viscous drag coefficient `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡`.<br>While induced drag is calculated automatically in Aeolus ASP, viscous drag is very difficult to predict with numerical methods and is therefore mostly based on experimental data. These data typically have the form of coefficients for viscous drag 𝐶𝑑,𝑣𝑖𝑠𝑐 and allow the computation of the viscous drag force from<br>&nbsp; &nbsp; &nbsp; `𝐷𝑣𝑖𝑠𝑐=𝑞 𝑆𝑤𝑒𝑡 𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡`<br>or<br>&nbsp; &nbsp; &nbsp; `𝐷𝑣𝑖𝑠𝑐=𝑞 𝑆𝑝𝑟𝑜𝑗 𝐶𝑑,𝑣𝑖𝑠𝑐,𝑝𝑟𝑜𝑗`<br>with<br>`𝑞` dynamic pressure<br>`𝑆𝑤𝑒𝑡` wetted wing area<br>`𝑆𝑝𝑟𝑜𝑗` projected wing area<br>`𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡` viscous drag coefficient, refers to the wetted wing area<br>`𝐶𝑑,𝑣𝑖𝑠𝑐,𝑝𝑟𝑜𝑗` viscous drag coefficient, refers to the projected wing area<br><br>In Aeolus ASP, the coefficient 𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡 must be provided by the user as input. The default value is 0.005, which is a good estimation for the most fixed-wing UAV cases flying at Reynolds numbers greater than 200 000.<br>However, the following will show how to derive a value for `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡` based on the main drivers, which are<br>- the Reynolds number (𝑅𝑒) and<br>- the airfoil.<br>The _Reynolds number_ is calculated by Aeolus using approximate functions of the ICAO standard atmosphere. The Re-distribution on all aircraft wings can be plotted with ![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/aea79fd2-987f-434d-ba71-9f8a59b24b0d).<br>Airfoil data sheets are available from various online sources, such as http://airfoiltools.com. Search for your airfoil and click on “Airfoil details” to access the airfoil drag polar. For clean surfaces (such as wing skins) use 𝑁𝑘𝑟𝑖𝑡≥9.<br>The example below shows how to approximate values for `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑝𝑟𝑜𝑗` for different Reynolds numbers: `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑝𝑟𝑜𝑗` is the value of the total drag coefficient `𝐶𝑑` when the lift coefficient `𝐶𝑙` is 0.<br> Note, that the index `proj` is added to show the difference between the database values, which typically refer to the projected area, and the Aeolus ASP coefficient `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡`, which must refer to the wetted area.<br>The conversion can easily be done:<br>![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/2550be63-bbe6-44d2-a41f-d4f6da8e76bc)<br>Typically, the ratio is 𝑆<sub>𝑝𝑟𝑜𝑗</sub>/𝑆<sub>𝑤𝑒𝑡</sub>≈0.5 . Exact values of 𝑆<sub>𝑝𝑟𝑜𝑗</sub> and 𝑆<sub>𝑤𝑒𝑡</sub> can be found in the „Geometry“ node of each wing.
+|---:|---|
+|**Number of blades**|Defines the number of identical blades on the hub. All blades are spaced equally on the hub.|
+|**Adjustment**|Collective pitch of the blade(s). Refers to the y-axis with a right-hand rule. In degrees.|
+|**RPM**|Revolutions per minute. Refers to global x-axis with a right-hand rule. In degrees.|
 
+<br> 
+
+## Blade Panel
+
+![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/8b04e410-4d89-41e2-9f05-5f89a1557b93)
+
+|||
+|---:|---|
+|**Wing name**|The name of the blade.|
+|**Color**|Change the blade color using the drop-down menu.|
+
+<br> 
+
+## Thread Pitch Panel and Chart
+
+![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/ad9d7428-dd70-4769-9751-f31e372466b2)
+
+Shows the thread pitch along the blade radius.
+
+
+</details>
