@@ -1,23 +1,15 @@
-## Geometry Panel
-
-![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/7cf2ebe6-c738-4ff6-8a64-71e59fe42646)
-
-
-
-_Position_ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; 
--------|-------------------
-Origin|Location of the wing’s local coordinate system with respect to the global coordinate system|
-Reference chord|Controls the location of the wing root with respect to the local coordinate system and the reference line as shown in this picture (the definition of the global coordinate system):<br>![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/44e342c2-a731-49b6-8629-cf499fb47dec)<br>`𝛼∞` angle of attack<br>`𝛼𝑤𝑡1` wing twist angle of the 1st section<br>`𝜖𝑟𝑒𝑓` chord-wise origin<br>`𝑙1` chord of the 1st section<br>`𝑉∞` freestream velocity<br>`x,y,z` wing’s local coordinate system
-**_Characteristic parameters_** | For information only, shows the most important parameters of the wing.
-**_Settings_** | Different chord length definitions exist in the literature. Therefore, the user may choose between the two definitions shown in the figure below:<br>![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/01bde4ed-26fd-4b14-998d-0f87c3c623b7)
-**_Wing sections_** | Discrete Sections define the wing shape. A linear interpolation between two neighboring sections creates the wing surface as indicated in the figure below.<br>![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/fa017131-ccb3-4d7f-aabe-c241092b46b3)<br>Each line in the table corresponds to a section. A section is constructed from the following parameters: <br>
-Airfoil name | Assigns an airfoil from the airfoil-catalogue to a section. The drop-down list also contains airfoils from imports. For additional settings, click on the respective node in the Model Tree’s branch Airfoils to review the airfoil shape and or refine the panel distribution if necessary.
-spanwise position `s-Pos` | Is the span-wise position of a section. The distance is measured from the global origin and along the so-called Reference Line
-Chord length `𝒍` | Is the nominal chord length of an airfoil. The final chord length of a section also depends on the sweep angle|
-Twist angle `𝜶𝒘𝒕` | Rotates an airfoil around the y-axis. In degrees.
-Sweep angle `𝝓` | Rotates an airfoil and the reference line around the –z -axis. That is, positive values yield a swept-back wing. The sweep angle of a section 𝑖 applies to the wing portion between section 𝑖 and 𝑖+1. That is, each wing segment may have a different sweep angle. No sweep angle is required for the last section. Unit: degree
-Dihedral angle `𝜹` | Rotates an airfoil and the reference line around the –x –axis. This parameter is similar to the sweep angle as each portion of a wing between two sections may have a different sweep angle. As shown in Figure 10, this feature also enables modelling of winglets or highly non-planar configurations including C-wings, and Boxwings. In degrees.<br>![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/5014d2ad-530e-498b-b56f-a7fe992a99da)<br>
-Insert new/ Remove | You may add or remove sections by clicking `insert new` (adds a new section after this one), or `remove` (removes this section). The minimum number of sections is 2. There is no limitation on the maximum number.
-
-
 <br>
+
+## Flight Condition Panel
+
+![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/017f3669-84ec-4ab6-a1f2-1731e7874016)
+
+|||
+---:|---
+Weight | The weight of the entire model, including any load factor. The aerodynamic solver will search for the angle of attack for static (AOA) equilibrium, i.e. steady flight, also considering propellers (if any). The resulting AOA is presented with the results.
+Fluid | sets the fluid type.
+Altitude(only for Air)  | sets the density altitude, referring to the Standard Atmosphere.
+True Airspeed | sets the true airspeed of the aircraft.
+Temperature | sets the temperature of the fluid. In °C. (only for seawater and freshwater)
+Viscous drag coefficient | sets the viscous drag coefficient `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡`.<br>While induced drag is calculated automatically in Aeolus ASP, viscous drag is very difficult to predict with numerical methods and is therefore mostly based on experimental data. These data typically have the form of coefficients for viscous drag 𝐶𝑑,𝑣𝑖𝑠𝑐 and allow the computation of the viscous drag force from<br>&nbsp; &nbsp; &nbsp; `𝐷𝑣𝑖𝑠𝑐=𝑞 𝑆𝑤𝑒𝑡 𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡`<br>or<br>&nbsp; &nbsp; &nbsp; `𝐷𝑣𝑖𝑠𝑐=𝑞 𝑆𝑝𝑟𝑜𝑗 𝐶𝑑,𝑣𝑖𝑠𝑐,𝑝𝑟𝑜𝑗`<br>with<br>`𝑞` dynamic pressure<br>`𝑆𝑤𝑒𝑡` wetted wing area<br>`𝑆𝑝𝑟𝑜𝑗` projected wing area<br>`𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡` viscous drag coefficient, refers to the wetted wing area<br>`𝐶𝑑,𝑣𝑖𝑠𝑐,𝑝𝑟𝑜𝑗` viscous drag coefficient, refers to the projected wing area<br><br>In Aeolus ASP, the coefficient 𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡 must be provided by the user as input. The default value is 0.005, which is a good estimation for the most fixed-wing UAV cases flying at Reynolds numbers greater than 200 000.<br>However, the following will show how to derive a value for `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡` based on the main drivers, which are<br>- the Reynolds number (𝑅𝑒) and<br>- the airfoil.<br>The _Reynolds number_ is calculated by Aeolus using approximate functions of the ICAO standard atmosphere. The Re-distribution on all aircraft wings can be plotted with ![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/aea79fd2-987f-434d-ba71-9f8a59b24b0d).<br>Airfoil data sheets are available from various online sources, such as http://airfoiltools.com. Search for your airfoil and click on “Airfoil details” to access the airfoil drag polar. For clean surfaces (such as wing skins) use 𝑁𝑘𝑟𝑖𝑡≥9.<br>The example below shows how to approximate values for `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑝𝑟𝑜𝑗` for different Reynolds numbers: `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑝𝑟𝑜𝑗` is the value of the total drag coefficient `𝐶𝑑` when the lift coefficient `𝐶𝑙` is 0.<br> Note, that the index `proj` is added to show the difference between the database values, which typically refer to the projected area, and the Aeolus ASP coefficient `𝐶𝑑,𝑣𝑖𝑠𝑐,𝑤𝑒𝑡`, which must refer to the wetted area.<br>The conversion can easily be done:<br>![image](https://github.com/AeolusAero/Aeolus-AeroSketchPad/assets/159431848/2550be63-bbe6-44d2-a41f-d4f6da8e76bc)<br>Typically, the ratio is 𝑆<sub>𝑝𝑟𝑜𝑗</sub>/𝑆<sub>𝑤𝑒𝑡</sub>≈0.5 . Exact values of 𝑆<sub>𝑝𝑟𝑜𝑗</sub> and 𝑆<sub>𝑤𝑒𝑡</sub> can be found in the „Geometry“ node of each wing.
+
